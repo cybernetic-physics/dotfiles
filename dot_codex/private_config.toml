@@ -1,0 +1,31 @@
+personality = "pragmatic"
+[projects]
+"/home/freiza/neko_agent" = { trust_level = "trusted" }
+[projects."/home/freiza/hah"]
+trust_level = "trusted"
+
+[projects."/home/freiza/fmri"]
+trust_level = "trusted"
+
+[tui.model_availability_nux]
+"gpt-5.5" = 1
+
+[mcp_servers.kicad-schematic]
+command = "/bin/sh"
+args = ["-lc", "cd '/home/freiza/fmri/fNIRS/kicad_native10' && exec mcp-server-kicad-schematic"]
+
+[mcp_servers.kicad-pcb]
+command = "/bin/sh"
+args = ["-lc", "cd '/home/freiza/fmri/fNIRS/kicad_native10' && exec mcp-server-kicad-pcb"]
+
+[mcp_servers.kicad-symbol]
+command = "/bin/sh"
+args = ["-lc", "cd '/home/freiza/fmri/fNIRS/kicad_native10' && exec mcp-server-kicad-symbol"]
+
+[mcp_servers.kicad-footprint]
+command = "/bin/sh"
+args = ["-lc", "cd '/home/freiza/fmri/fNIRS/kicad_native10' && exec mcp-server-kicad-footprint"]
+
+[mcp_servers.kicad-project]
+command = "/bin/sh"
+args = ["-lc", "cd '/home/freiza/fmri/fNIRS/kicad_native10' && exec mcp-server-kicad-project"]

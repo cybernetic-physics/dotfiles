@@ -1,0 +1,40 @@
+{
+    "suggest.noselect": true,
+    "suggest.enablePreselect": false,
+    "suggest.triggerAfterInsertEnter": true,
+    "suggest.timeout": 5000,
+    "suggest.enablePreview": true,
+    "suggest.floatConfig": {
+        "border": true,
+        "rounded": true
+    },
+    "diagnostic.errorSign": "",
+    "diagnostic.warningSign": "",
+    "diagnostic.infoSign": "",
+    "diagnostic.hintSign": "",
+    "diagnostic.virtualText": true,
+    "diagnostic.virtualTextCurrentLineOnly": false,
+    "coc.preferences.formatOnSaveFiletypes": [],
+    "hover.floatConfig": {
+        "border": true,
+        "rounded": true
+    },
+    "signature.floatConfig": {
+        "border": true,
+        "rounded": true
+    },
+    "languageserver": {
+        "python": {
+            "command": "pylsp",
+            "filetypes": ["python"],
+            "settings": {
+                "pylsp": {
+                    "plugins": {
+                        "pycodestyle": { "enabled": false },
+                        "pylint": { "enabled": false }
+                    }
+                }
+            }
+        }
+    }
+}

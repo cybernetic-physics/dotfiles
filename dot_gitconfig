@@ -1,0 +1,61 @@
+[user]
+	email = luc@sanative.ai
+	name = Luc Chartier
+[credential]
+	helper = cache --timeout=3600
+[filter "lfs"]
+	smudge = git-lfs smudge -- %f
+	process = git-lfs filter-process
+	required = true
+	clean = git-lfs clean -- %f
+[core]
+	pager = delta
+[pager]
+	diff = delta
+	log = delta
+	show = delta
+[interactive]
+	diffFilter = delta --color-only
+[delta]
+	side-by-side = true
+	line-numbers = true
+	navigate = true
+	paging = always
+	# Frieza Theme
+	minus-style = syntax "#4C1A3D"
+	minus-emph-style = syntax "#8B2252"
+	plus-style = syntax "#1A4C3D"
+	plus-emph-style = syntax "#2E8B57"
+	line-numbers-minus-style = "#FF79C6"
+	line-numbers-plus-style = "#9A67BD"
+	line-numbers-zero-style = "#633183"
+	hunk-header-style = file line-number syntax bold
+	hunk-header-decoration-style = "#9A67BD" box
+	file-style = "#FF79C6" bold
+	file-decoration-style = "#9A67BD" ul
+	commit-decoration-style = "#9A67BD" box
+	commit-style = "#EFF8F3" bold
+
+[color]
+	ui = auto
+[color "branch"]
+	current = 135 bold
+	local = 213
+	remote = 93
+[color "status"]
+	added = 135 bold
+	changed = 213
+	untracked = 93
+	deleted = 201 bold
+	branch = 255 bold
+[color "diff"]
+	meta = 135
+	frag = 213 bold
+	old = 201
+	new = 135
+	commit = 220 bold
+[color "decorate"]
+	HEAD = 213 bold
+	branch = 135 bold
+	remoteBranch = 93
+	tag = 220 bold

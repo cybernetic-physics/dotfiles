@@ -1,0 +1,298 @@
+function cd {
+    builtin cd "$@" && ls -F
+    }
+
+alias bb='rlwrap bb'
+# If you come from bash you might have to change your $PATH.
+# export PATH=$HOME/bin:/usr/local/bin:$PATH
+
+# Path to your oh-my-zsh installation.
+export ZSH="$HOME/.oh-my-zsh"
+
+# Set name of the theme to load --- if set to "random", it will
+# load a random theme each time oh-my-zsh is loaded, in which case,
+# to know which specific one was loaded, run: echo $RANDOM_THEME
+# See https://github.com/ohmyzsh/ohmyzsh/wiki/Themes
+ZSH_THEME="strug"
+
+# Set list of themes to pick from when loading at random
+# Setting this variable when ZSH_THEME=random will cause zsh to load
+# a theme from this variable instead of looking in $ZSH/themes/
+# If set to an empty array, this variable will have no effect.
+# ZSH_THEME_RANDOM_CANDIDATES=( "robbyrussell" "agnoster" )
+
+# Uncomment the following line to use case-sensitive completion.
+# CASE_SENSITIVE="true"
+
+# Uncomment the following line to use hyphen-insensitive completion.
+# Case-sensitive completion must be off. _ and - will be interchangeable.
+# HYPHEN_INSENSITIVE="true"
+
+# Uncomment one of the following lines to change the auto-update behavior
+# zstyle ':omz:update' mode disabled  # disable automatic updates
+# zstyle ':omz:update' mode auto      # update automatically without asking
+# zstyle ':omz:update' mode reminder  # just remind me to update when it's time
+
+# Uncomment the following line to change how often to auto-update (in days).
+# zstyle ':omz:update' frequency 13
+
+# Uncomment the following line if pasting URLs and other text is messed up.
+# DISABLE_MAGIC_FUNCTIONS="true"
+
+# Uncomment the following line to disable colors in ls.
+# DISABLE_LS_COLORS="true"
+
+# Uncomment the following line to disable auto-setting terminal title.
+# DISABLE_AUTO_TITLE="true"
+
+# Uncomment the following line to enable command auto-correction.
+# ENABLE_CORRECTION="true"
+
+# Uncomment the following line to display red dots whilst waiting for completion.
+# You can also set it to another string to have that shown instead of the default red dots.
+# e.g. COMPLETION_WAITING_DOTS="%F{yellow}waiting...%f"
+# Caution: this setting can cause issues with multiline prompts in zsh < 5.7.1 (see #5765)
+# COMPLETION_WAITING_DOTS="true"
+
+# Uncomment the following line if you want to disable marking untracked files
+# under VCS as dirty. This makes repository status check for large repositories
+# much, much faster.
+# DISABLE_UNTRACKED_FILES_DIRTY="true"
+
+# Uncomment the following line if you want to change the command execution time
+# stamp shown in the history command output.
+# You can set one of the optional three formats:
+# "mm/dd/yyyy"|"dd.mm.yyyy"|"yyyy-mm-dd"
+# or set a custom format using the strftime function format specifications,
+# see 'man strftime' for details.
+# HIST_STAMPS="mm/dd/yyyy"
+
+# Would you like to use another custom folder than $ZSH/custom?
+# ZSH_CUSTOM=/path/to/new-custom-folder
+
+# Which plugins would you like to load?
+# Standard plugins can be found in $ZSH/plugins/
+# Custom plugins may be added to $ZSH_CUSTOM/plugins/
+# Example format: plugins=(rails git textmate ruby lighthouse)
+# Add wisely, as too many plugins slow down shell startup.
+plugins=(git nvm)
+
+source $ZSH/oh-my-zsh.sh
+
+# User configuration
+
+# export MANPATH="/usr/local/man:$MANPATH"
+
+# You may need to manually set your language environment
+# export LANG=en_US.UTF-8
+
+# Preferred editor for local and remote sessions
+# if [[ -n $SSH_CONNECTION ]]; then
+#   export EDITOR='vim'
+# else
+#   export EDITOR='mvim'
+# fi
+
+# Compilation flags
+# export ARCHFLAGS="-arch x86_64"
+
+# Set personal aliases, overriding those provided by oh-my-zsh libs,
+# plugins, and themes. Aliases can be placed here, though oh-my-zsh
+# users are encouraged to define aliases within the ZSH_CUSTOM folder.
+# For a full list of active aliases, run `alias`.
+#
+# Example aliases
+# alias zshconfig="mate ~/.zshrc"
+# alias ohmyzsh="mate ~/.oh-my-zsh"
+####export PYENV_ROOT="$HOME/.pyenv"
+####[[ -d $PYENV_ROOT/bin ]] && export PATH="$PYENV_ROOT/bin:$PATH"
+####eval "$(pyenv init -)"
+###export MODULAR_HOME="/home/freiza/.modular"
+###export PATH="/home/freiza/.modular/pkg/packages.modular.com_max/bin:$PATH"
+
+# >>> conda initialize >>>
+# !! Contents within this block are managed by 'conda init' !!
+##__conda_setup="$('/home/freiza/anaconda3/bin/conda' 'shell.zsh' 'hook' 2> /dev/null)"
+#if [ $? -eq 0 ]; then
+#    eval "$__conda_setup"
+#else
+#    if [ -f "/home/freiza/anaconda3/etc/profile.d/conda.sh" ]; then
+#        . "/home/freiza/anaconda3/etc/profile.d/conda.sh"
+#    else
+#        export PATH="/home/freiza/anaconda3/bin:$PATH"
+#    fi
+#fi
+#unset __conda_setup
+# <<< conda initialize <<<
+
+
+#export NVM_DIR="$HOME/.nvm"
+#[# -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
+#[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+#export MODULAR_HOME="/home/freiza/.modular"
+#export PATH="/home/freiza/.modular/pkg/packages.modular.com_max/bin:$PATH"
+
+# Created by `pipx` on 2024-06-10 05:11:45
+#export PATH="$PATH:/home/freiza/.local/bin"
+
+eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
+
+# Created by `userpath` on 2024-07-18 05:34:50
+export PATH="$PATH:/home/freiza/.local/share/hatch/pythons/3.8/python/bin"
+
+. "$HOME/.cargo/env"
+
+fpath+=~/.zfunc; autoload -Uz compinit; compinit
+
+# ============================================
+#   PIMPED OUT ZSH ENHANCEMENTS
+# ============================================
+
+# Better history
+HISTSIZE=50000
+SAVEHIST=50000
+setopt HIST_IGNORE_ALL_DUPS
+setopt HIST_FIND_NO_DUPS
+setopt HIST_SAVE_NO_DUPS
+setopt SHARE_HISTORY
+setopt INC_APPEND_HISTORY
+
+# Useful options
+setopt AUTO_CD
+setopt CORRECT
+setopt COMPLETE_ALIASES
+setopt GLOB_DOTS
+
+# Dope aliases
+alias c='clear'
+alias x='exit'
+alias ..='cd ..'
+alias ...='cd ../..'
+alias ....='cd ../../..'
+alias ll='ls -lahF --color=auto --group-directories-first'
+alias la='ls -A --color=auto'
+alias l='ls -CF --color=auto'
+alias lt='ls -lahFt --color=auto'
+alias lS='ls -lahFS --color=auto'
+alias tree='tree -C'
+alias mkdir='mkdir -pv'
+alias df='df -h'
+alias du='du -h'
+alias free='free -h'
+alias ports='netstat -tulanp'
+alias myip='curl -s ifconfig.me && echo'
+alias weather='curl wttr.in'
+alias psg='ps aux | grep -v grep | grep -i'
+alias hg='history | grep'
+alias reload='source ~/.zshrc && echo "Zshrc reloaded!"'
+
+# Git shortcuts
+alias gs='git status'
+alias ga='git add'
+alias gc='git commit'
+alias gp='git push'
+alias gl='git pull'
+alias gd='git diff'
+alias gb='git branch'
+alias gco='git checkout'
+alias glog='git log --oneline --graph --decorate -15'
+
+# Tmux shortcuts
+alias ta='tmux attach -t'
+alias tn='tmux new -s'
+alias tl='tmux list-sessions'
+alias tk='tmux kill-session -t'
+
+# Quick extract
+extract() {
+    if [ -f "$1" ]; then
+        case "$1" in
+            *.tar.bz2)   tar xjf "$1"     ;;
+            *.tar.gz)    tar xzf "$1"     ;;
+            *.bz2)       bunzip2 "$1"     ;;
+            *.rar)       unrar x "$1"     ;;
+            *.gz)        gunzip "$1"      ;;
+            *.tar)       tar xf "$1"      ;;
+            *.tbz2)      tar xjf "$1"     ;;
+            *.tgz)       tar xzf "$1"     ;;
+            *.zip)       unzip "$1"       ;;
+            *.Z)         uncompress "$1"  ;;
+            *.7z)        7z x "$1"        ;;
+            *)           echo "Cannot extract '$1'" ;;
+        esac
+    else
+        echo "'$1' is not a valid file"
+    fi
+}
+
+# Make directory and cd into it
+mkcd() {
+    mkdir -p "$1" && cd "$1"
+}
+
+# Quick backup
+bak() {
+    cp "$1" "$1.bak.$(date +%Y%m%d_%H%M%S)"
+}
+
+# Colorful man pages
+export LESS_TERMCAP_mb=$'\e[1;32m'
+export LESS_TERMCAP_md=$'\e[1;32m'
+export LESS_TERMCAP_me=$'\e[0m'
+export LESS_TERMCAP_se=$'\e[0m'
+export LESS_TERMCAP_so=$'\e[01;33m'
+export LESS_TERMCAP_ue=$'\e[0m'
+export LESS_TERMCAP_us=$'\e[1;4;31m'
+
+# Use dircolors if available
+[ -f ~/.dircolors ] && eval "$(dircolors -b ~/.dircolors)"
+
+# Key bindings
+bindkey '^[[A' history-search-backward
+bindkey '^[[B' history-search-forward
+bindkey '^[[H' beginning-of-line
+bindkey '^[[F' end-of-line
+bindkey '^[[3~' delete-char
+
+# ============================================
+#   FRIEZA THEME - Emperor of the Universe
+# ============================================
+
+# Frieza-inspired prompt colors (Purple/White/Pink)
+FRIEZA_PURPLE="%F{135}"      # Amethyst purple
+FRIEZA_DARK="%F{93}"         # Deep purple
+FRIEZA_PINK="%F{213}"        # Pink (ki blast)
+FRIEZA_WHITE="%F{255}"       # White
+RESET_COLOR="%f"
+
+# Override prompt with Frieza colors
+PROMPT="${FRIEZA_PURPLE}┌──${RESET_COLOR}${FRIEZA_PINK}[${FRIEZA_WHITE}%n${FRIEZA_PURPLE}@${FRIEZA_WHITE}%m${FRIEZA_PINK}]${RESET_COLOR}${FRIEZA_PURPLE}─${FRIEZA_PINK}[${FRIEZA_DARK}%~${FRIEZA_PINK}]${RESET_COLOR}
+${FRIEZA_PURPLE}└─${FRIEZA_PINK}\$${RESET_COLOR} "
+
+# Welcome message - Lord Frieza
+frieza_welcome() {
+    echo ""
+    echo -e "\033[38;5;135m                    ⠀⠀⠀⠀⠀⢀⣀⣀⣀⡀⠀⠀⠀⠀⠀\033[0m"
+    echo -e "\033[38;5;135m                 ⠀⠀⠀⣠⣴⣾⣿⣿⣿⣿⣷⣦⣄⠀⠀⠀\033[0m"
+    echo -e "\033[38;5;93m                 ⠀⠀⣴⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣦⠀⠀\033[0m"
+    echo -e "\033[38;5;93m                 ⠀⣼⣿⣿⣿⡟⠁⠀⠀⠈⢻⣿⣿⣿⣧⠀\033[0m"
+    echo -e "\033[38;5;255m                 ⢰⣿⣿⣿⣿⠀\033[38;5;201m⣿⣿\033[38;5;255m⠀⠀\033[38;5;201m⣿⣿\033[38;5;255m⣿⣿⣿⡆\033[0m"
+    echo -e "\033[38;5;255m                 ⢸⣿⣿⣿⣿⡀⠀⠀⠀⠀⠀⠀⢀⣿⣿⣿⡇\033[0m"
+    echo -e "\033[38;5;135m                 ⠘⣿⣿⣿⣿⣿⣄⠀⠀⠀⠀⣠⣿⣿⣿⣿⠃\033[0m"
+    echo -e "\033[38;5;135m                 ⠀⠹⣿⣿⣿⣿⣿⣷⣶⣶⣾⣿⣿⣿⣿⠏⠀\033[0m"
+    echo -e "\033[38;5;93m                 ⠀⠀⠈⠻⣿⣿⣿⣿⣿⣿⣿⣿⣿⠟⠁⠀⠀\033[0m"
+    echo -e "\033[38;5;93m                 ⠀⠀⠀⠀⠈⠙⠛⠛⠛⠛⠋⠁⠀⠀⠀⠀\033[0m"
+    echo ""
+    echo -e "\033[38;5;213m  ╔═══════════════════════════════════════════════════╗\033[0m"
+    echo -e "\033[38;5;213m  ║\033[38;5;255m   \"You may have invaded my mind and my body...   \033[38;5;213m║\033[0m"
+    echo -e "\033[38;5;213m  ║\033[38;5;255m    But there's one thing a Saiyan always keeps:  \033[38;5;213m║\033[0m"
+    echo -e "\033[38;5;213m  ║\033[38;5;135m              HIS PRIDE!\" - Vegeta                \033[38;5;213m║\033[0m"
+    echo -e "\033[38;5;213m  ╚═══════════════════════════════════════════════════╝\033[0m"
+    echo ""
+    echo -e "\033[38;5;135m  ➤ \033[38;5;255mEmperor:\033[38;5;213m $USER\033[0m"
+    echo -e "\033[38;5;135m  ➤ \033[38;5;255mPlanet:\033[38;5;213m $(hostname)\033[0m"
+    echo -e "\033[38;5;135m  ➤ \033[38;5;255mPower Level:\033[38;5;213m Over 9000!\033[0m"
+    echo ""
+}
+
+frieza_welcome
