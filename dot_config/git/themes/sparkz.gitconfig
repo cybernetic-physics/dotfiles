@@ -1,0 +1,44 @@
+# Sparkz theme — delta + color for GB10 electric-storm palette.
+# Yellow #FFE600 (226) | Gold #FFCC00 (220) | Orange #FF8700 (208)
+# Cyan #00FFFF (51)    | Blue #1FA8FF (39)  | White #EEEEEE (255)
+
+[delta]
+	side-by-side = true
+	line-numbers = true
+	navigate = true
+	paging = always
+	minus-style = syntax "#3A0F0F"
+	minus-emph-style = syntax "#7A1A1A"
+	plus-style = syntax "#0F2A1A"
+	plus-emph-style = syntax "#1A6B3A"
+	line-numbers-minus-style = "#FF8700"
+	line-numbers-plus-style = "#00FFFF"
+	line-numbers-zero-style = "#1B2A4A"
+	hunk-header-style = file line-number syntax bold
+	hunk-header-decoration-style = "#FFE600" box
+	file-style = "#FFE600" bold
+	file-decoration-style = "#00FFFF" ul
+	commit-decoration-style = "#FFE600" box
+	commit-style = "#EEEEEE" bold
+
+[color "branch"]
+	current = 226 bold
+	local = 51
+	remote = 39
+[color "status"]
+	added = 226 bold
+	changed = 51
+	untracked = 39
+	deleted = 208 bold
+	branch = 255 bold
+[color "diff"]
+	meta = 51
+	frag = 226 bold
+	old = 208
+	new = 226
+	commit = 220 bold
+[color "decorate"]
+	HEAD = 226 bold
+	branch = 51 bold
+	remoteBranch = 39
+	tag = 220 bold

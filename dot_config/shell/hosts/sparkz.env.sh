@@ -20,3 +20,16 @@ case ":${LD_LIBRARY_PATH:-}:" in
     *) LD_LIBRARY_PATH="$CUDA_HOME/lib64${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}" ;;
 esac
 export PATH LD_LIBRARY_PATH
+
+# --- sparkz-installed bootstraps preserved from the pre-dotfiles ~/.bashrc ---
+
+# uv (Astral) path prepend
+[ -r "$HOME/.local/bin/env" ] && . "$HOME/.local/bin/env"
+
+# NVIDIA AI Workbench wrapper (installed by `nvwb` setup)
+[ -r "$HOME/.local/share/nvwb/nvwb-wrapper.sh" ] && . "$HOME/.local/share/nvwb/nvwb-wrapper.sh"
+
+# nvm (Node Version Manager)
+export NVM_DIR="$HOME/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"
+[ -s "$NVM_DIR/bash_completion" ] && . "$NVM_DIR/bash_completion"

@@ -1,8 +1,13 @@
 " ============================================
-"   FRIEZA VIM CONFIG - FINAL FORM
-"   Emperor of the Universe Edition
-"   "This isn't even my final form!"
+"   HOST-AWARE VIM CONFIG
+"   Picks colorscheme/airline/greeting from $HOST_THEME
+"   (set by ~/.config/shell/host-detect.sh).
+"   Themes: frieza (purple/pink) | sparkz (electric storm)
 " ============================================
+let s:host_theme = get(environ(), 'HOST_THEME', 'frieza')
+if s:host_theme !~# '^\(frieza\|sparkz\)$'
+    let s:host_theme = 'frieza'
+endif
 
 " ============================================
 " VIM-PLUG PLUGINS
@@ -71,8 +76,8 @@ set termguicolors
 set noshowmode                               " Airline shows mode
 set cmdheight=2
 
-" Frieza colorscheme
-colorscheme frieza
+" Host-themed colorscheme
+execute 'colorscheme' s:host_theme
 
 " Indentation
 set tabstop=4
@@ -289,8 +294,13 @@ let g:airline#extensions#branch#enabled = 1
 let g:airline#extensions#ale#enabled = 1
 let g:airline#extensions#coc#enabled = 1
 
-" Custom Frieza airline theme
-let g:airline_theme='violet'
+" Host-themed airline
+" frieza = violet (purple); sparkz = jet (high-contrast, plays well with yellow/cyan accents)
+if s:host_theme ==# 'sparkz'
+    let g:airline_theme = 'jet'
+else
+    let g:airline_theme = 'violet'
+endif
 
 " ============================================
 " GITGUTTER CONFIG
@@ -301,23 +311,39 @@ let g:gitgutter_sign_removed = '_'
 let g:gitgutter_sign_removed_first_line = '‾'
 let g:gitgutter_sign_modified_removed = '~'
 
-highlight GitGutterAdd    ctermfg=135
-highlight GitGutterChange ctermfg=213
-highlight GitGutterDelete ctermfg=201
+if s:host_theme ==# 'sparkz'
+    highlight GitGutterAdd    ctermfg=226
+    highlight GitGutterChange ctermfg=51
+    highlight GitGutterDelete ctermfg=208
+else
+    highlight GitGutterAdd    ctermfg=135
+    highlight GitGutterChange ctermfg=213
+    highlight GitGutterDelete ctermfg=201
+endif
 
 " ============================================
 " OTHER PLUGIN CONFIGS
 " ============================================
 
-" Rainbow brackets
+" Rainbow brackets (host-themed)
 let g:rainbow_active = 1
-let g:rainbow_conf = {
-\   'ctermfgs': ['135', '213', '201', '220', '93'],
-\}
+if s:host_theme ==# 'sparkz'
+    let g:rainbow_conf = {
+    \   'ctermfgs': ['226', '51', '220', '39', '208'],
+    \}
+else
+    let g:rainbow_conf = {
+    \   'ctermfgs': ['135', '213', '201', '220', '93'],
+    \}
+endif
 
-" IndentLine
+" IndentLine (host-themed)
 let g:indentLine_char = '│'
-let g:indentLine_color_term = 93
+if s:host_theme ==# 'sparkz'
+    let g:indentLine_color_term = 39
+else
+    let g:indentLine_color_term = 93
+endif
 
 " EasyMotion
 let g:EasyMotion_smartcase = 1
@@ -346,16 +372,30 @@ let g:ale_echo_msg_format = '[%linter%] %s'
 let g:ale_fix_on_save = 0
 let g:ale_linters_explicit = 1
 
-highlight ALEErrorSign ctermfg=201
-highlight ALEWarningSign ctermfg=220
+if s:host_theme ==# 'sparkz'
+    highlight ALEErrorSign ctermfg=208
+    highlight ALEWarningSign ctermfg=226
+else
+    highlight ALEErrorSign ctermfg=201
+    highlight ALEWarningSign ctermfg=220
+endif
 
 " ============================================
-" CUSTOM STATUSLINE COLORS (Frieza theme)
+" CUSTOM STATUSLINE COLORS (host-themed)
 " ============================================
-hi StatusLine   ctermfg=255 ctermbg=93
-hi StatusLineNC ctermfg=146 ctermbg=54
+if s:host_theme ==# 'sparkz'
+    hi StatusLine   ctermfg=233 ctermbg=226
+    hi StatusLineNC ctermfg=255 ctermbg=235
+else
+    hi StatusLine   ctermfg=255 ctermbg=93
+    hi StatusLineNC ctermfg=146 ctermbg=54
+endif
 
 " ============================================
-" FRIEZA GREETING
+" HOST GREETING
 " ============================================
-autocmd VimEnter * echo "\"You must be freezing... because I'm about to put you on ice!\" - Lord Frieza"
+if s:host_theme ==# 'sparkz'
+    autocmd VimEnter * echo "⚡ \"If you want to find the secrets of the universe, think in terms of energy, frequency and vibration.\" - Nikola Tesla"
+else
+    autocmd VimEnter * echo "\"You must be freezing... because I'm about to put you on ice!\" - Lord Frieza"
+endif

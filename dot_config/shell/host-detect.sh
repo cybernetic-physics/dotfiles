@@ -17,3 +17,14 @@ case "$HOST_THEME" in
     *)      TATTOY_AUTOLAUNCH=0 ;;
 esac
 export TATTOY_AUTOLAUNCH
+
+# Keep ~/.config/git/theme.gitconfig pointed at the host's theme file.
+# Sourced from ~/.gitconfig via [include]; silent if the source is missing.
+__git_theme_src="$HOME/.config/git/themes/${HOST_THEME}.gitconfig"
+__git_theme_link="$HOME/.config/git/theme.gitconfig"
+if [ -r "$__git_theme_src" ]; then
+    if [ ! -L "$__git_theme_link" ] || [ "$(readlink "$__git_theme_link")" != "$__git_theme_src" ]; then
+        ln -sfn "$__git_theme_src" "$__git_theme_link" 2>/dev/null || true
+    fi
+fi
+unset __git_theme_src __git_theme_link

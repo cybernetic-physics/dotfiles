@@ -29,6 +29,14 @@ To add a new machine `<foo>`:
 2. Create `dot_config/shell/themes/foo.bash` (+ `.zsh`).
 3. Create `dot_config/shell/welcome/foo.sh`.
 4. (optional) Create `dot_config/shell/hosts/foo.env.sh` for host env.
+5. Create `dot_config/tmux/themes/foo.conf` and add an `if-shell` branch
+   in `dot_tmux.conf`.
+6. Create `dot_vim/colors/private_foo.vim` (and mirror to
+   `private_dot_config/nvim/colors/`). Update the host gate in
+   `private_dot_vimrc` if airline/gitgutter/rainbow colors need tuning.
+7. Create `dot_config/git/themes/foo.gitconfig`. `host-detect.sh`
+   keeps `~/.config/git/theme.gitconfig` pointed at the matching
+   `themes/${HOST_THEME}.gitconfig` (included from `~/.gitconfig`).
 
 ## Keybinding / customization references
 
