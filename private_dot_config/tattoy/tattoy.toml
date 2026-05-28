@@ -1,0 +1,12 @@
+log_level = "info"
+log_path = "/home/sparkz/.cache/tattoy/tattoy.log"
+frame_rate = 30
+show_startup_logo = false
+show_tattoy_indicator = true
+scrollback_size = 2000
+
+[shader]
+enabled = true
+path = "shaders/rainbow_cycle.glsl"
+opacity = 1.0
+render = true

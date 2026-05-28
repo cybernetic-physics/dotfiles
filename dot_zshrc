@@ -255,44 +255,11 @@ bindkey '^[[F' end-of-line
 bindkey '^[[3~' delete-char
 
 # ============================================
-#   FRIEZA THEME - Emperor of the Universe
+#   Per-host theme dispatch (zsh)
+#   See dot_config/shell/host-detect.sh
 # ============================================
-
-# Frieza-inspired prompt colors (Purple/White/Pink)
-FRIEZA_PURPLE="%F{135}"      # Amethyst purple
-FRIEZA_DARK="%F{93}"         # Deep purple
-FRIEZA_PINK="%F{213}"        # Pink (ki blast)
-FRIEZA_WHITE="%F{255}"       # White
-RESET_COLOR="%f"
-
-# Override prompt with Frieza colors
-PROMPT="${FRIEZA_PURPLE}┌──${RESET_COLOR}${FRIEZA_PINK}[${FRIEZA_WHITE}%n${FRIEZA_PURPLE}@${FRIEZA_WHITE}%m${FRIEZA_PINK}]${RESET_COLOR}${FRIEZA_PURPLE}─${FRIEZA_PINK}[${FRIEZA_DARK}%~${FRIEZA_PINK}]${RESET_COLOR}
-${FRIEZA_PURPLE}└─${FRIEZA_PINK}\$${RESET_COLOR} "
-
-# Welcome message - Lord Frieza
-frieza_welcome() {
-    echo ""
-    echo -e "\033[38;5;135m                    ⠀⠀⠀⠀⠀⢀⣀⣀⣀⡀⠀⠀⠀⠀⠀\033[0m"
-    echo -e "\033[38;5;135m                 ⠀⠀⠀⣠⣴⣾⣿⣿⣿⣿⣷⣦⣄⠀⠀⠀\033[0m"
-    echo -e "\033[38;5;93m                 ⠀⠀⣴⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣦⠀⠀\033[0m"
-    echo -e "\033[38;5;93m                 ⠀⣼⣿⣿⣿⡟⠁⠀⠀⠈⢻⣿⣿⣿⣧⠀\033[0m"
-    echo -e "\033[38;5;255m                 ⢰⣿⣿⣿⣿⠀\033[38;5;201m⣿⣿\033[38;5;255m⠀⠀\033[38;5;201m⣿⣿\033[38;5;255m⣿⣿⣿⡆\033[0m"
-    echo -e "\033[38;5;255m                 ⢸⣿⣿⣿⣿⡀⠀⠀⠀⠀⠀⠀⢀⣿⣿⣿⡇\033[0m"
-    echo -e "\033[38;5;135m                 ⠘⣿⣿⣿⣿⣿⣄⠀⠀⠀⠀⣠⣿⣿⣿⣿⠃\033[0m"
-    echo -e "\033[38;5;135m                 ⠀⠹⣿⣿⣿⣿⣿⣷⣶⣶⣾⣿⣿⣿⣿⠏⠀\033[0m"
-    echo -e "\033[38;5;93m                 ⠀⠀⠈⠻⣿⣿⣿⣿⣿⣿⣿⣿⣿⠟⠁⠀⠀\033[0m"
-    echo -e "\033[38;5;93m                 ⠀⠀⠀⠀⠈⠙⠛⠛⠛⠛⠋⠁⠀⠀⠀⠀\033[0m"
-    echo ""
-    echo -e "\033[38;5;213m  ╔═══════════════════════════════════════════════════╗\033[0m"
-    echo -e "\033[38;5;213m  ║\033[38;5;255m   \"You may have invaded my mind and my body...   \033[38;5;213m║\033[0m"
-    echo -e "\033[38;5;213m  ║\033[38;5;255m    But there's one thing a Saiyan always keeps:  \033[38;5;213m║\033[0m"
-    echo -e "\033[38;5;213m  ║\033[38;5;135m              HIS PRIDE!\" - Vegeta                \033[38;5;213m║\033[0m"
-    echo -e "\033[38;5;213m  ╚═══════════════════════════════════════════════════╝\033[0m"
-    echo ""
-    echo -e "\033[38;5;135m  ➤ \033[38;5;255mEmperor:\033[38;5;213m $USER\033[0m"
-    echo -e "\033[38;5;135m  ➤ \033[38;5;255mPlanet:\033[38;5;213m $(hostname)\033[0m"
-    echo -e "\033[38;5;135m  ➤ \033[38;5;255mPower Level:\033[38;5;213m Over 9000!\033[0m"
-    echo ""
-}
-
-frieza_welcome
+[ -r "$HOME/.config/shell/host-detect.sh" ] && . "$HOME/.config/shell/host-detect.sh"
+[ -r "$HOME/.config/shell/hosts/${HOST_THEME}.env.sh" ] && . "$HOME/.config/shell/hosts/${HOST_THEME}.env.sh"
+[ -r "$HOME/.config/shell/themes/${HOST_THEME}.zsh" ] && . "$HOME/.config/shell/themes/${HOST_THEME}.zsh"
+[ -r "$HOME/.config/shell/welcome/${HOST_THEME}.sh" ] && . "$HOME/.config/shell/welcome/${HOST_THEME}.sh"
+[ -r "$HOME/.config/shell/tattoy-launcher.sh" ] && . "$HOME/.config/shell/tattoy-launcher.sh"

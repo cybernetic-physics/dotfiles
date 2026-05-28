@@ -25,6 +25,13 @@ fi
 if [ -d "$HOME/.local/bin" ] ; then
     PATH="$HOME/.local/bin:$PATH"
 fi
-. "$HOME/.cargo/env"
+[ -r "$HOME/.cargo/env" ] && . "$HOME/.cargo/env"
+[ -r "$HOME/.local/bin/env" ] && . "$HOME/.local/bin/env"
+
+# Belt-and-suspenders: if a login shell skipped .bashrc/.zshrc, still source
+# host-detect + tattoy gate so the right env vars are set.
+[ -r "$HOME/.config/shell/host-detect.sh" ] && . "$HOME/.config/shell/host-detect.sh"
+[ -r "$HOME/.config/shell/hosts/${HOST_THEME}.env.sh" ] && . "$HOME/.config/shell/hosts/${HOST_THEME}.env.sh"
+[ -r "$HOME/.config/shell/tattoy-launcher.sh" ] && . "$HOME/.config/shell/tattoy-launcher.sh"
 
 if [ -e /home/freiza/.nix-profile/etc/profile.d/nix.sh ]; then . /home/freiza/.nix-profile/etc/profile.d/nix.sh; fi # added by Nix installer

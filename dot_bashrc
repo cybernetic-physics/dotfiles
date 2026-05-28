@@ -117,43 +117,16 @@ if ! shopt -oq posix; then
   fi
 fi
 
-. "$HOME/.cargo/env"
+[ -r "$HOME/.cargo/env" ] && . "$HOME/.cargo/env"
 
 # ============================================
-#   FRIEZA THEME - Emperor of the Universe
-#   Dragon Ball Z Inspired Terminal
+#   Per-host theme dispatch — see dot_config/shell/host-detect.sh
+#   Themes live in dot_config/shell/themes/<host>.bash
+#   Banners live in dot_config/shell/welcome/<host>.sh
 # ============================================
-
-# Force color prompt
-force_color_prompt=yes
-
-# Frieza Color Palette (256 color codes)
-# Amethyst Purple: 135 | Eminence: 93 | Russian Violet: 54
-# White: 255 | Pink: 213 | Magenta: 201
-
-FRIEZA_PURPLE='\[\033[38;5;135m\]'
-FRIEZA_DARK='\[\033[38;5;93m\]'
-FRIEZA_VIOLET='\[\033[38;5;54m\]'
-FRIEZA_WHITE='\[\033[38;5;255m\]'
-FRIEZA_PINK='\[\033[38;5;213m\]'
-FRIEZA_MAGENTA='\[\033[38;5;201m\]'
-RESET='\[\033[0m\]'
-
-# Git branch in prompt
-parse_git_branch() {
-    git branch 2>/dev/null | sed -e '/^[^*]/d' -e 's/* \(.*\)/ \1/'
-}
-
-parse_git_status() {
-    local status=$(git status --porcelain 2>/dev/null)
-    if [ -n "$status" ]; then
-        echo "*"
-    fi
-}
-
-# Frieza-themed prompt
-PS1="${FRIEZA_PURPLE}┌──${RESET}${FRIEZA_PINK}[${FRIEZA_WHITE}\u${FRIEZA_PURPLE}@${FRIEZA_WHITE}\h${FRIEZA_PINK}]${RESET}${FRIEZA_PURPLE}─${FRIEZA_PINK}[${FRIEZA_DARK}\w${FRIEZA_PINK}]${RESET}${FRIEZA_MAGENTA}\$(parse_git_branch)\$(parse_git_status)${RESET}
-${FRIEZA_PURPLE}└─${FRIEZA_PINK}\$${RESET} "
+[ -r "$HOME/.config/shell/host-detect.sh" ] && . "$HOME/.config/shell/host-detect.sh"
+[ -r "$HOME/.config/shell/hosts/${HOST_THEME}.env.sh" ] && . "$HOME/.config/shell/hosts/${HOST_THEME}.env.sh"
+[ -r "$HOME/.config/shell/themes/${HOST_THEME}.bash" ] && . "$HOME/.config/shell/themes/${HOST_THEME}.bash"
 
 # Better history
 HISTSIZE=10000
@@ -245,30 +218,8 @@ shopt -s autocd 2>/dev/null
 # Correct minor spelling errors in cd
 shopt -s cdspell 2>/dev/null
 
-# Frieza Welcome Message
-frieza_welcome() {
-    echo ""
-    echo -e "\033[38;5;135m                    ⠀⠀⠀⠀⠀⢀⣀⣀⣀⡀⠀⠀⠀⠀⠀\033[0m"
-    echo -e "\033[38;5;135m                 ⠀⠀⠀⣠⣴⣾⣿⣿⣿⣿⣷⣦⣄⠀⠀⠀\033[0m"
-    echo -e "\033[38;5;93m                 ⠀⠀⣴⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣦⠀⠀\033[0m"
-    echo -e "\033[38;5;93m                 ⠀⣼⣿⣿⣿⡟⠁⠀⠀⠈⢻⣿⣿⣿⣧⠀\033[0m"
-    echo -e "\033[38;5;255m                 ⢰⣿⣿⣿⣿⠀\033[38;5;201m⣿⣿\033[38;5;255m⠀⠀\033[38;5;201m⣿⣿\033[38;5;255m⣿⣿⣿⡆\033[0m"
-    echo -e "\033[38;5;255m                 ⢸⣿⣿⣿⣿⡀⠀⠀⠀⠀⠀⠀⢀⣿⣿⣿⡇\033[0m"
-    echo -e "\033[38;5;135m                 ⠘⣿⣿⣿⣿⣿⣄⠀⠀⠀⠀⣠⣿⣿⣿⣿⠃\033[0m"
-    echo -e "\033[38;5;135m                 ⠀⠹⣿⣿⣿⣿⣿⣷⣶⣶⣾⣿⣿⣿⣿⠏⠀\033[0m"
-    echo -e "\033[38;5;93m                 ⠀⠀⠈⠻⣿⣿⣿⣿⣿⣿⣿⣿⣿⠟⠁⠀⠀\033[0m"
-    echo -e "\033[38;5;93m                 ⠀⠀⠀⠀⠈⠙⠛⠛⠛⠛⠋⠁⠀⠀⠀⠀\033[0m"
-    echo ""
-    echo -e "\033[38;5;213m  ╔═══════════════════════════════════════════════════╗\033[0m"
-    echo -e "\033[38;5;213m  ║\033[38;5;255m   \"I think I've been a patient man... But now    \033[38;5;213m║\033[0m"
-    echo -e "\033[38;5;213m  ║\033[38;5;255m    it's time to deliver swift destruction!\"     \033[38;5;213m║\033[0m"
-    echo -e "\033[38;5;213m  ║\033[38;5;135m                 - Lord Frieza                   \033[38;5;213m║\033[0m"
-    echo -e "\033[38;5;213m  ╚═══════════════════════════════════════════════════╝\033[0m"
-    echo ""
-    echo -e "\033[38;5;135m  ➤ \033[38;5;255mEmperor:\033[38;5;213m $USER\033[0m"
-    echo -e "\033[38;5;135m  ➤ \033[38;5;255mPlanet:\033[38;5;213m $(hostname)\033[0m"
-    echo -e "\033[38;5;135m  ➤ \033[38;5;255mPower Level:\033[38;5;213m Over 9000!\033[0m"
-    echo ""
-}
+# Per-host welcome banner (Frieza face / Sparkz lightning bolt / etc.)
+[ -r "$HOME/.config/shell/welcome/${HOST_THEME}.sh" ] && . "$HOME/.config/shell/welcome/${HOST_THEME}.sh"
 
-frieza_welcome
+# Optional Tattoy auto-launch (whitelist-gated; sparkz opts out)
+[ -r "$HOME/.config/shell/tattoy-launcher.sh" ] && . "$HOME/.config/shell/tattoy-launcher.sh"
