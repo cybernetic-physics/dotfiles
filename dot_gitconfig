@@ -59,3 +59,9 @@
 	branch = 135 bold
 	remoteBranch = 93
 	tag = 220 bold
+[credential "https://github.com"]
+	helper = 
+	helper = !/usr/bin/gh auth git-credential
+[credential "https://gist.github.com"]
+	helper = 
+	helper = !/usr/bin/gh auth git-credential

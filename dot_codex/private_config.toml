@@ -1,4 +1,6 @@
 personality = "pragmatic"
+model = "gpt-5.5"
+model_reasoning_effort = "xhigh"
 [projects]
 "/home/freiza/neko_agent" = { trust_level = "trusted" }
 [projects."/home/freiza/hah"]
@@ -7,8 +9,215 @@ trust_level = "trusted"
 [projects."/home/freiza/fmri"]
 trust_level = "trusted"
 
+[projects."/home/freiza/mech_sim"]
+trust_level = "trusted"
+
+[projects."/tmp/codex_eval_smoke/mounting_plate_hole_pitch_s0001/workdir"]
+trust_level = "trusted"
+
+[projects."/tmp/codex_eval_smoke2/mounting_plate_hole_pitch_s0001/workdir"]
+trust_level = "trusted"
+
+[projects."/tmp/codex_eval_full/box_lid_register_fit_s0001/workdir"]
+trust_level = "trusted"
+
+[projects."/tmp/codex_eval_full/belt_pulley_ratio_s0001/workdir"]
+trust_level = "trusted"
+
+[projects."/tmp/codex_eval_full/brake_caliper_contact_stub_s0001/workdir"]
+trust_level = "trusted"
+
+[projects."/tmp/codex_eval_full/cam_follower_contact_stub_s0001/workdir"]
+trust_level = "trusted"
+
+[projects."/tmp/codex_eval_full/chain_sprocket_ratio_s0001/workdir"]
+trust_level = "trusted"
+
+[projects."/tmp/codex_eval_full/compound_gear_ratio_analytic_s0001/workdir"]
+trust_level = "trusted"
+
+[projects."/tmp"]
+trust_level = "trusted"
+
+[projects."/tmp/tool-using-6o1n57fw"]
+trust_level = "trusted"
+
+[projects."/tmp/tool-using-u0sykmlq"]
+trust_level = "trusted"
+
+[projects."/home/freiza/rl-agent-work"]
+trust_level = "trusted"
+
+[projects."/tmp/codex-orchestrate-math-000-qp6vwan7"]
+trust_level = "trusted"
+
+[projects."/tmp/codex-orchestrate-math-001-nua7i8gp"]
+trust_level = "trusted"
+
+[projects."/tmp/codex-orchestrate-math-002-c_doem6z"]
+trust_level = "trusted"
+
+[projects."/tmp/codex-orchestrate-math-003-zlbpuw8b"]
+trust_level = "trusted"
+
+[projects."/tmp/codex-orchestrate-math-004-ftp4wgqx"]
+trust_level = "trusted"
+
+[projects."/tmp/codex-orchestrate-math-005-3sfvop7m"]
+trust_level = "trusted"
+
+[projects."/tmp/codex-orchestrate-math-006-6raq9yry"]
+trust_level = "trusted"
+
+[projects."/tmp/codex-orchestrate-math-007-ozlslubr"]
+trust_level = "trusted"
+
+[projects."/tmp/codex-orchestrate-math-008-jcff224p"]
+trust_level = "trusted"
+
+[projects."/tmp/codex-orchestrate-math-009-bup9mjwg"]
+trust_level = "trusted"
+
+[projects."/tmp/codex-orchestrate-math-010-1ev3lvp8"]
+trust_level = "trusted"
+
+[projects."/tmp/codex-orchestrate-math-011-ohvagmlx"]
+trust_level = "trusted"
+
+[projects."/tmp/codex-orchestrate-math-012-9ec7d9e_"]
+trust_level = "trusted"
+
+[projects."/tmp/codex-orchestrate-math-013-vdtgfwvf"]
+trust_level = "trusted"
+
+[projects."/tmp/codex-orchestrate-math-014-13bz4kuz"]
+trust_level = "trusted"
+
+[projects."/tmp/codex-orchestrate-math-015-3c6mki7z"]
+trust_level = "trusted"
+
+[projects."/tmp/codex-orchestrate-math-016-kha313ru"]
+trust_level = "trusted"
+
+[projects."/tmp/codex-orchestrate-math-017-c9l566j3"]
+trust_level = "trusted"
+
+[projects."/tmp/codex-orchestrate-math-018-yf_tc3y3"]
+trust_level = "trusted"
+
+[projects."/tmp/codex-orchestrate-math-019-uxuozd_7"]
+trust_level = "trusted"
+
+[projects."/tmp/codex-orchestrate-math-020-ku3kuli8"]
+trust_level = "trusted"
+
+[projects."/tmp/codex-orchestrate-math-021-_l8p3oie"]
+trust_level = "trusted"
+
+[projects."/tmp/codex-orchestrate-math-022-q968p5v9"]
+trust_level = "trusted"
+
+[projects."/tmp/codex-orchestrate-math-023-_t7vd6i9"]
+trust_level = "trusted"
+
+[projects."/tmp/codex-orchestrate-math-024-8zsnvqt8"]
+trust_level = "trusted"
+
+[projects."/tmp/codex-orchestrate-math-000-fxy8n9rb"]
+trust_level = "trusted"
+
+[projects."/tmp/codex-orchestrate-math-001-6gr319f_"]
+trust_level = "trusted"
+
+[projects."/tmp/codex-orchestrate-math-002-ku9_ozq8"]
+trust_level = "trusted"
+
+[projects."/tmp/codex-orchestrate-math-003-_1rlr0_z"]
+trust_level = "trusted"
+
+[projects."/tmp/codex-orchestrate-math-004-15gwd2xc"]
+trust_level = "trusted"
+
+[projects."/tmp/codex-orchestrate-math-005-oj9l0_if"]
+trust_level = "trusted"
+
+[projects."/tmp/codex-orchestrate-math-006-cs1k7e30"]
+trust_level = "trusted"
+
+[projects."/tmp/codex-orchestrate-math-007-gojpneli"]
+trust_level = "trusted"
+
+[projects."/tmp/codex-orchestrate-math-008-weczwc6_"]
+trust_level = "trusted"
+
+[projects."/tmp/codex-orchestrate-math-009-wawry7x7"]
+trust_level = "trusted"
+
+[projects."/tmp/codex-orchestrate-math-010-xsw00syr"]
+trust_level = "trusted"
+
+[projects."/tmp/codex-orchestrate-math-011-kmfcrd9b"]
+trust_level = "trusted"
+
+[projects."/tmp/codex-orchestrate-math-012-0ykeq2ge"]
+trust_level = "trusted"
+
+[projects."/tmp/codex-orchestrate-math-013-ytc98nrz"]
+trust_level = "trusted"
+
+[projects."/tmp/codex-orchestrate-math-014-7ybiyr5y"]
+trust_level = "trusted"
+
+[projects."/tmp/codex-orchestrate-math-015-2a28n4gs"]
+trust_level = "trusted"
+
+[projects."/tmp/codex-orchestrate-math-016-asqi9zs3"]
+trust_level = "trusted"
+
+[projects."/tmp/codex-orchestrate-math-017-qnv07kxv"]
+trust_level = "trusted"
+
+[projects."/tmp/codex-orchestrate-math-018-s3izjybo"]
+trust_level = "trusted"
+
+[projects."/tmp/codex-orchestrate-math-019-a8xv4j6e"]
+trust_level = "trusted"
+
+[projects."/tmp/codex-orchestrate-math-020-5w35dnq3"]
+trust_level = "trusted"
+
+[projects."/tmp/codex-orchestrate-math-021-p85tdz3l"]
+trust_level = "trusted"
+
+[projects."/tmp/codex-orchestrate-math-022-fb9n_egk"]
+trust_level = "trusted"
+
+[projects."/tmp/codex-orchestrate-math-023-h8f1fs3q"]
+trust_level = "trusted"
+
+[projects."/tmp/codex-orchestrate-math-024-yqjash4o"]
+trust_level = "trusted"
+
+[projects."/tmp/codex-orchestrate-probe-03x23rhx"]
+trust_level = "trusted"
+
+[projects."/home/freiza/wagmi/cybernetic-physics"]
+trust_level = "trusted"
+
+[projects."/tmp/codex-orchestrate-t0-td2m6zoy"]
+trust_level = "trusted"
+
+[projects."/tmp/codex-orchestrate-t0-5skxcsxt"]
+trust_level = "trusted"
+
+[projects."/tmp/codex-orchestrate-t0-k6f3vydj"]
+trust_level = "trusted"
+
+[projects."/tmp/codex-orchestrate-t0-rpuvl22_"]
+trust_level = "trusted"
+
 [tui.model_availability_nux]
-"gpt-5.5" = 1
+"gpt-5.5" = 4
 
 [mcp_servers.kicad-schematic]
 command = "/bin/sh"
@@ -29,3 +238,21 @@ args = ["-lc", "cd '/home/freiza/fmri/fNIRS/kicad_native10' && exec mcp-server-k
 [mcp_servers.kicad-project]
 command = "/bin/sh"
 args = ["-lc", "cd '/home/freiza/fmri/fNIRS/kicad_native10' && exec mcp-server-kicad-project"]
+
+[hooks.state]
+
+[hooks.state."/home/freiza/wagmi/cybernetic-physics/.codex/hooks.json:post_tool_use:0:0"]
+trusted_hash = "sha256:8a06fe0adeb5b240caa46b0001219233e7214edd0d8e220dd6bd9abb98dacaae"
+
+[hooks.state."/home/freiza/wagmi/cybernetic-physics/.codex/hooks.json:pre_tool_use:0:0"]
+trusted_hash = "sha256:c9993ec87daa9b729f059249aba8f4ebe01a605be6ba7a7777e9967ecc693b99"
+
+[features]
+multi_agent = true
+multi_agent_v2 = true
+enable_fanout = true
+goals = true
+child_agents_md = true
+mentions_v2 = true
+memories = true
+chronicle = true
