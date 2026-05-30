@@ -1,0 +1,55 @@
+# Cuboniks theme — delta + color for the xenofeminist neon palette.
+# Magenta #E040FB (177) | Pink #FF80FF (213) | Cyan #00E5FF (45)
+# Mint #00FFAA (49)     | Yellow #FFEA00 (226) | Violet #6A1B9A (54)
+# Void BG #0A0010       | Mid #1A0A2E
+
+[delta]
+	side-by-side = true
+	line-numbers = true
+	navigate = true
+	paging = always
+	syntax-theme = Dracula
+	minus-style = syntax "#2A0A1A"
+	minus-emph-style = syntax "#6B1A3A"
+	plus-style = syntax "#04241A"
+	plus-emph-style = syntax "#0A6B4A"
+	line-numbers-minus-style = "#FF1744"
+	line-numbers-plus-style = "#00FFAA"
+	line-numbers-zero-style = "#1A0A2E"
+	hunk-header-style = file line-number syntax bold
+	hunk-header-decoration-style = "#E040FB" box
+	file-style = "#E040FB" bold
+	file-decoration-style = "#00E5FF" ul
+	commit-decoration-style = "#FF80FF" box
+	commit-style = "#F5E8FF" bold
+
+[color "branch"]
+	current = 177 bold
+	local = 45
+	remote = 213
+[color "status"]
+	added = 49 bold
+	changed = 45
+	untracked = 213
+	deleted = 197 bold
+	branch = 177 bold
+[color "diff"]
+	meta = 45
+	frag = 177 bold
+	old = 197
+	new = 49
+	commit = 213 bold
+[color "decorate"]
+	HEAD = 177 bold
+	branch = 49 bold
+	remoteBranch = 213
+	tag = 226 bold
+
+# --- macOS HTTPS auth via GitHub CLI (host-specific to cuboniks) ---
+# Resets the inherited credential helper list, then delegates to `gh`.
+[credential "https://github.com"]
+	helper =
+	helper = !/opt/homebrew/bin/gh auth git-credential
+[credential "https://gist.github.com"]
+	helper =
+	helper = !/opt/homebrew/bin/gh auth git-credential

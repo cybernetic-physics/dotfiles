@@ -5,41 +5,77 @@
 //
 // To see all of Zed's default settings without changing your
 // custom settings, run `zed: open default settings` from the
-// command palette
+// command palette (cmd-shift-p / ctrl-shift-p)
 {
-    "assistant": {
-        "default_model": {
-            "provider": "zed.dev",
-            "model": "claude-3-5-sonnet-20240620"
+  "ssh_connections": [
+    {
+      "host": "100.82.195.97",
+      "username": "sparkz",
+      "args": [],
+      "projects": [
+        {
+          "paths": [
+            "/home/sparkz/chatgpt-questions"
+          ]
         },
-        "version": "2"
-    },
-    "vim_mode": false,
-    "ui_font_size": 16,
-    "buffer_font_size": 16,
-    "theme": {
-        "mode": "system",
-        "light": "One Light",
-        "dark": "One Dark"
-    },
-    "languages": {
-        "Python": {
-            // "language_servers": ["ruff"]
-            // Or, if there are other language servers you want to use with Python
-            "language_servers": ["pyright", "ruff"]
+        {
+          "paths": [
+            "/home/sparkz/lgtm"
+          ]
+        },
+        {
+          "paths": [
+            "/home/sparkz/rust-ptx"
+          ]
         }
+      ]
     },
-    "lsp": {
-        "ruff": {
-            "initialization_options": {
-                "settings": {
-                    // Ruff server settings goes here
-                    "lineLength": 80,
-                    "lint": {
-                        "extendSelect": ["I"]
-                    }
-                }
-            }
+    {
+      "host": "100.98.199.38",
+      "username": "freiza",
+      "args": [],
+      "projects": [
+        {
+          "paths": [
+            "/home/freiza"
+          ]
+        },
+        {
+          "paths": [
+            "/home/freiza/mech_sim"
+          ]
+        },
+        {
+          "paths": [
+            "/home/freiza/rl-agent-work"
+          ]
+        },
+        {
+          "paths": [
+            "/home/freiza/wagmi"
+          ]
         }
+      ]
     }
+  ],
+  "terminal": {
+    "font_family": "Zed Plex Mono",
+    "shell": "system"
+  },
+  "proxy": "",
+  "agent_servers": {
+    "codex-acp": {
+      "type": "registry"
+    },
+    "claude-acp": {
+      "type": "registry"
+    }
+  },
+  "ui_font_size": 16,
+  "buffer_font_size": 15,
+  "theme": {
+    "mode": "system",
+    "light": "One Light",
+    "dark": "One Dark",
+  },
 }

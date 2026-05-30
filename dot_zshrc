@@ -77,7 +77,9 @@ ZSH_THEME="strug"
 # Add wisely, as too many plugins slow down shell startup.
 plugins=(git nvm)
 
-source $ZSH/oh-my-zsh.sh
+# Source oh-my-zsh only where it's installed (frieza). On hosts without it
+# (e.g. cuboniks/macOS uses starship + brew zsh plugins) this is skipped.
+[ -r "$ZSH/oh-my-zsh.sh" ] && source "$ZSH/oh-my-zsh.sh"
 
 # User configuration
 
@@ -135,12 +137,13 @@ source $ZSH/oh-my-zsh.sh
 # Created by `pipx` on 2024-06-10 05:11:45
 #export PATH="$PATH:/home/freiza/.local/bin"
 
-eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
+# Linuxbrew (frieza) — guarded so this line is inert on macOS / other hosts
+[ -x /home/linuxbrew/.linuxbrew/bin/brew ] && eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
 
-# Created by `userpath` on 2024-07-18 05:34:50
-export PATH="$PATH:/home/freiza/.local/share/hatch/pythons/3.8/python/bin"
+# Created by `userpath` on 2024-07-18 05:34:50 (frieza hatch python) — guarded
+[ -d /home/freiza/.local/share/hatch/pythons/3.8/python/bin ] && export PATH="$PATH:/home/freiza/.local/share/hatch/pythons/3.8/python/bin"
 
-. "$HOME/.cargo/env"
+[ -r "$HOME/.cargo/env" ] && . "$HOME/.cargo/env"
 
 fpath+=~/.zfunc; autoload -Uz compinit; compinit
 
@@ -244,8 +247,8 @@ export LESS_TERMCAP_so=$'\e[01;33m'
 export LESS_TERMCAP_ue=$'\e[0m'
 export LESS_TERMCAP_us=$'\e[1;4;31m'
 
-# Use dircolors if available
-[ -f ~/.dircolors ] && eval "$(dircolors -b ~/.dircolors)"
+# Use dircolors if available (GNU coreutils; absent on stock macOS)
+[ -f ~/.dircolors ] && command -v dircolors >/dev/null 2>&1 && eval "$(dircolors -b ~/.dircolors)"
 
 # Key bindings
 bindkey '^[[A' history-search-backward

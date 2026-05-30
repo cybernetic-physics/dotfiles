@@ -3,9 +3,17 @@
 # Add new machines here and drop matching files into themes/, welcome/, hosts/.
 
 case "$(hostname -s 2>/dev/null || hostname)" in
-    spark-*|sparkz|*-spark)  HOST_THEME=sparkz ;;
-    freiza*|frieza*)         HOST_THEME=frieza ;;
-    *)                       HOST_THEME=frieza ;;   # fallback
+    spark-*|sparkz|*-spark)              HOST_THEME=sparkz ;;
+    cuboniks*|Lucs-MacBook-Pro*|luc-*)   HOST_THEME=cuboniks ;;
+    freiza*|frieza*)                     HOST_THEME=frieza ;;
+    *)
+        # Username fallback: this Mac's login user is `cuboniks`.
+        if [ "${USER:-}" = cuboniks ]; then
+            HOST_THEME=cuboniks
+        else
+            HOST_THEME=frieza   # fallback
+        fi
+        ;;
 esac
 export HOST_THEME
 

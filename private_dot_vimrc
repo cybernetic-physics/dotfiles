@@ -3,9 +3,10 @@
 "   Picks colorscheme/airline/greeting from $HOST_THEME
 "   (set by ~/.config/shell/host-detect.sh).
 "   Themes: frieza (purple/pink) | sparkz (electric storm)
+"         | cuboniks (xenofeminist neon)
 " ============================================
 let s:host_theme = get(environ(), 'HOST_THEME', 'frieza')
-if s:host_theme !~# '^\(frieza\|sparkz\)$'
+if s:host_theme !~# '^\(frieza\|sparkz\|cuboniks\)$'
     let s:host_theme = 'frieza'
 endif
 
@@ -51,6 +52,16 @@ Plug 'mbbill/undotree'                       " Undo tree visualizer
 Plug 'preservim/tagbar'                      " Code structure overview
 Plug 'easymotion/vim-easymotion'             " Quick navigation
 Plug 'christoomey/vim-tmux-navigator'        " Tmux + Vim navigation
+
+" --- Extra pimp (added for cuboniks; host-agnostic) ---
+Plug 'mhinz/vim-startify'                    " Dashboard / session start screen
+Plug 'psliwka/vim-smoothie'                  " Smooth scrolling (animated <C-d>/<C-u>)
+Plug 'junegunn/goyo.vim'                     " Distraction-free / zen writing mode
+Plug 'junegunn/limelight.vim'                " Dim inactive paragraphs (pairs with Goyo)
+Plug 'ap/vim-css-color'                      " Live #hex / rgb() colour swatches inline
+Plug 'tpope/vim-repeat'                      " Make . repeat plugin maps (surround, etc.)
+Plug 'wellle/targets.vim'                    " Richer text objects (ci, etc.)
+Plug 'andymass/vim-matchup'                  " Better %, highlight matching blocks
 
 call plug#end()
 
@@ -295,9 +306,12 @@ let g:airline#extensions#ale#enabled = 1
 let g:airline#extensions#coc#enabled = 1
 
 " Host-themed airline
-" frieza = violet (purple); sparkz = jet (high-contrast, plays well with yellow/cyan accents)
+" frieza = violet (purple); sparkz = jet (high-contrast yellow/cyan);
+" cuboniks = deus (dark slate w/ magenta/cyan accents — neon-friendly)
 if s:host_theme ==# 'sparkz'
     let g:airline_theme = 'jet'
+elseif s:host_theme ==# 'cuboniks'
+    let g:airline_theme = 'deus'
 else
     let g:airline_theme = 'violet'
 endif
@@ -315,6 +329,10 @@ if s:host_theme ==# 'sparkz'
     highlight GitGutterAdd    ctermfg=226
     highlight GitGutterChange ctermfg=51
     highlight GitGutterDelete ctermfg=208
+elseif s:host_theme ==# 'cuboniks'
+    highlight GitGutterAdd    ctermfg=49  guifg=#00FFAA
+    highlight GitGutterChange ctermfg=45  guifg=#00E5FF
+    highlight GitGutterDelete ctermfg=197 guifg=#FF1744
 else
     highlight GitGutterAdd    ctermfg=135
     highlight GitGutterChange ctermfg=213
@@ -331,6 +349,11 @@ if s:host_theme ==# 'sparkz'
     let g:rainbow_conf = {
     \   'ctermfgs': ['226', '51', '220', '39', '208'],
     \}
+elseif s:host_theme ==# 'cuboniks'
+    let g:rainbow_conf = {
+    \   'ctermfgs': ['177', '49', '45', '213', '226', '39'],
+    \   'guifgs':   ['#E040FB', '#00FFAA', '#00E5FF', '#FF80FF', '#FFEA00', '#00B0FF'],
+    \}
 else
     let g:rainbow_conf = {
     \   'ctermfgs': ['135', '213', '201', '220', '93'],
@@ -341,6 +364,9 @@ endif
 let g:indentLine_char = '│'
 if s:host_theme ==# 'sparkz'
     let g:indentLine_color_term = 39
+elseif s:host_theme ==# 'cuboniks'
+    let g:indentLine_color_term = 54
+    let g:indentLine_color_gui = '#6A1B9A'
 else
     let g:indentLine_color_term = 93
 endif
@@ -375,6 +401,9 @@ let g:ale_linters_explicit = 1
 if s:host_theme ==# 'sparkz'
     highlight ALEErrorSign ctermfg=208
     highlight ALEWarningSign ctermfg=226
+elseif s:host_theme ==# 'cuboniks'
+    highlight ALEErrorSign   ctermfg=197 guifg=#FF1744
+    highlight ALEWarningSign ctermfg=226 guifg=#FFEA00
 else
     highlight ALEErrorSign ctermfg=201
     highlight ALEWarningSign ctermfg=220
@@ -386,6 +415,9 @@ endif
 if s:host_theme ==# 'sparkz'
     hi StatusLine   ctermfg=233 ctermbg=226
     hi StatusLineNC ctermfg=255 ctermbg=235
+elseif s:host_theme ==# 'cuboniks'
+    hi StatusLine   ctermfg=49  ctermbg=54  guifg=#00FFAA guibg=#1A0A2E
+    hi StatusLineNC ctermfg=141 ctermbg=235 guifg=#B388FF guibg=#15071F
 else
     hi StatusLine   ctermfg=255 ctermbg=93
     hi StatusLineNC ctermfg=146 ctermbg=54
@@ -396,6 +428,61 @@ endif
 " ============================================
 if s:host_theme ==# 'sparkz'
     autocmd VimEnter * echo "⚡ \"If you want to find the secrets of the universe, think in terms of energy, frequency and vibration.\" - Nikola Tesla"
+elseif s:host_theme ==# 'cuboniks'
+    autocmd VimEnter * echo "◈ \"If nature is unjust, change nature!\" - Laboria Cuboniks, Xenofeminist Manifesto"
 else
     autocmd VimEnter * echo "\"You must be freezing... because I'm about to put you on ice!\" - Lord Frieza"
 endif
+
+" ============================================
+" EXTRA PIMP — startify / goyo / limelight / matchup
+" ============================================
+
+" --- Startify dashboard: host-themed header + quick lists ---
+let g:startify_files_number = 8
+let g:startify_session_persistence = 1
+let g:startify_change_to_vcs_root = 1
+let g:startify_fortune_text = 0
+let g:startify_lists = [
+    \ { 'type': 'files',     'header': ['   Recent'] },
+    \ { 'type': 'dir',       'header': ['   Recent in '. getcwd()] },
+    \ { 'type': 'sessions',  'header': ['   Sessions'] },
+    \ { 'type': 'bookmarks', 'header': ['   Bookmarks'] },
+    \ ]
+
+if s:host_theme ==# 'cuboniks'
+    let g:startify_custom_header = [
+        \ '',
+        \ '            ┌───────────────┐',
+        \ '           ╱               ╱│',
+        \ '          ╱               ╱ │',
+        \ '         ┌───────────────┐  │',
+        \ '         │   C U B O N   │  │',
+        \ '         │   I K S  ◈ ∎  │  ┘',
+        \ '         │               │ ╱',
+        \ '         └───────────────┘╱',
+        \ '',
+        \ '     xenofeminist abstraction · anagram of Nicolas Bourbaki',
+        \ '',
+        \ ]
+elseif s:host_theme ==# 'sparkz'
+    let g:startify_custom_header = [
+        \ '', '     ⚡ S P A R K Z  —  GB10 / DGX-Spark', '' ]
+else
+    let g:startify_custom_header = [
+        \ '', '     ☣ F R I E Z A', '' ]
+endif
+
+" --- Goyo + Limelight: distraction-free writing (<leader>z) ---
+nnoremap <leader>z :Goyo<CR>
+let g:goyo_width = 100
+let g:limelight_conceal_ctermfg = 240
+let g:limelight_conceal_guifg = '#6A1B9A'
+autocmd! User GoyoEnter Limelight
+autocmd! User GoyoLeave Limelight!
+
+" --- matchup: don't let the offscreen popup get noisy ---
+let g:matchup_matchparen_offscreen = {'method': 'popup'}
+
+" --- highlightedyank flash duration ---
+let g:highlightedyank_highlight_duration = 200

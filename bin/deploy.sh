@@ -100,7 +100,8 @@ if [ $# -gt 0 ]; then
         if [ -d "$src" ]; then
             walk "$src" "$rel_dst"
         else
-            deploy_file "$src" "$rel_dst" "$(mode_for "${parts[-1]}")"
+            # ${parts[-1]} needs bash 4+; macOS ships bash 3.2 — index explicitly.
+            deploy_file "$src" "$rel_dst" "$(mode_for "${parts[$((${#parts[@]}-1))]}")"
         fi
     done
 else

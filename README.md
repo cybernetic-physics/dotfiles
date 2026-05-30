@@ -10,7 +10,13 @@ mode, `empty_dot_X` → empty target, raw `private_X` → committed as-is.
 |---|---|---|
 | `freiza*`, `frieza*` | `frieza` | Origin host; purple/pink DBZ theme; Tattoy auto-launches |
 | `spark-*`, `sparkz`  | `sparkz` | GB10 / DGX-Spark; electric yellow/cyan; lightning-bolt banner; CUDA env exports; Tattoy off-by-default |
+| `Lucs-MacBook-Pro*`, `cuboniks*`, user `cuboniks` | `cuboniks` | macOS / Apple-Silicon; xenofeminist neon (magenta/mint/cyan); wireframe-cube banner; starship prompt; Homebrew env; Tattoy off |
 | _anything else_      | `frieza` (fallback) | |
+
+> **cuboniks** = anagram of *Nicolas Bourbaki*, the pseudonymous math
+> collective devoted to abstraction & rigour — adopted as the name of the
+> [Laboria Cuboniks](https://laboriacuboniks.net) xenofeminist collective.
+> The palette is acid/alien neon to match.
 
 ## How per-host theming works
 
@@ -44,6 +50,9 @@ To add a new machine `<foo>`:
   shared keybinding reference (tmux, vim/neovim, git, shell aliases).
 - [private_SPARKZ_KEYBINDINGS.md](./private_SPARKZ_KEYBINDINGS.md) —
   sparkz-only additions (GB10 env, Claude Code agents, Tattoy status).
+- [private_CUBONIKS_KEYBINDINGS.md](./private_CUBONIKS_KEYBINDINGS.md) —
+  cuboniks-only additions (macOS env, starship/rio/zed, brew zsh plugins,
+  extra vim plugins).
 
 ## Claude Code (`dot_claude/`)
 

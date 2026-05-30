@@ -1,0 +1,79 @@
+add_newline = true
+
+format = """
+[╭─](#E040FB)$os$username$hostname$directory$git_branch$git_status$cmd_duration
+[╰─](#E040FB)$character"""
+
+[character]
+success_symbol = "[](bold #00FFAA)"
+error_symbol = "[](bold #FF1744)"
+vimcmd_symbol = "[](bold #00B0FF)"
+
+[username]
+style_user = "bold #00E5FF"
+style_root = "bold #FF1744"
+format = "[$user]($style)[@](#FF00FF)"
+show_always = false
+
+[hostname]
+ssh_only = true
+format = "[$hostname](bold #FF80FF) "
+
+[directory]
+style = "bold #00B0FF"
+format = " [$path]($style)[$read_only]($read_only_style) "
+read_only = " "
+read_only_style = "#FF1744"
+truncation_length = 4
+truncate_to_repo = true
+
+[git_branch]
+symbol = " "
+style = "bold #E040FB"
+format = "[$symbol$branch]($style) "
+
+[git_status]
+style = "bold #FFEA00"
+format = "[$all_status$ahead_behind]($style) "
+conflicted = "="
+ahead = "⇡${count}"
+behind = "⇣${count}"
+diverged = "⇕⇡${ahead_count}⇣${behind_count}"
+untracked = "?${count}"
+stashed = "$"
+modified = "!${count}"
+staged = "+${count}"
+renamed = "»${count}"
+deleted = "✘${count}"
+
+[cmd_duration]
+min_time = 2_000
+style = "bold #FF80FF"
+format = "[took $duration]($style) "
+
+[time]
+disabled = true
+
+[os]
+disabled = false
+style = "bold #00FFAA"
+format = "[$symbol]($style) "
+
+[os.symbols]
+Macos = ""
+
+[nodejs]
+symbol = " "
+style = "bold #00E676"
+
+[python]
+symbol = " "
+style = "bold #FFEA00"
+
+[rust]
+symbol = " "
+style = "bold #FF1744"
+
+[golang]
+symbol = " "
+style = "bold #00E5FF"
